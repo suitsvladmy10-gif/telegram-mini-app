@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Заметки и Трекер привычек</title>
+    <!-- Telegram Web Apps SDK provides access to theme parameters and other APIs -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header with navigation between sections -->
+      <header class="app-header">
+        <button id="tab-notes" class="tab active">Заметки</button>
+        <button id="tab-habits" class="tab">Привычки</button>
+      </header>
+      <!-- Container for the different sections -->
+      <main class="app-content">
+        <!-- Notes section -->
+        <section id="section-notes" class="section">
+          <h2>Ваши заметки</h2>
+          <form id="note-form" class="input-form">
+            <textarea
+              id="note-input"
+              placeholder="Введите текст заметки…"
+              rows="3"
+              required
+            ></textarea>
+            <button type="submit" class="primary-btn">Добавить</button>
+          </form>
+          <ul id="notes-list" class="list"></ul>
+        </section>
+        <!-- Habits section (hidden by default) -->
+        <section id="section-habits" class="section hidden">
+          <h2>Трекер привычек</h2>
+          <form id="habit-form" class="input-form">
+            <input
+              id="habit-input"
+              type="text"
+              placeholder="Название привычки"
+              required
+            />
+            <button type="submit" class="primary-btn">Добавить</button>
+          </form>
+          <div id="habits-list" class="habits-container"></div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
